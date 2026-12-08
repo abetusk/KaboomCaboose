@@ -622,14 +622,30 @@ test("cars rest on two wheel points: straight they follow the track, on a bend t
   }
 });
 
-test("level timer ends the session (D6a.3)", () => {
-  const g = new Game(world(["..TT", "..RR", "SSSS", "...."].map((r, y) => ( (y === 2) ? "S..S" : r ))), settings({ timerSlack: 1.5 }, { speed: 1, startDelay: 2 }));
+test("level timer ends the session when enabled, and is disabled by timerSlack <= 0 or speed <= 0 (D6a.3)", () => {
+  const rows = ["..TT", "..RR", "SSSS", "...."].map((r, y) => ( (y === 2) ? "S..S" : r ));
+  const g = new Game(world(rows), settings({ timerSlack: 1.5 }, { speed: 1, startDelay: 2 }));
   assert.equal(g.limit, 2 + (2 * 1.5));
   g.begin();
   g.phase = "running";
   g.stepTrain = () => {};
   run(g, 5.1);
   assert.equal(g.phase, "timeout");
+
+  const off = new Game(world(rows), settings({ timerSlack: 0 }, { speed: 1, startDelay: 2 }));
+  assert.equal(off.limit, Infinity);
+  off.begin();
+  off.phase = "running";
+  off.stepTrain = () => {};
+  run(off, 20);
+  assert.equal(off.phase, "running");
+
+  const stopped = new Game(world(rows), settings({ timerSlack: 1.5 }, { speed: 0, startDelay: 2 }));
+  assert.equal(stopped.limit, Infinity);
+  stopped.begin();
+  stopped.phase = "running";
+  run(stopped, 20);
+  assert.equal(stopped.phase, "running");
 });
 
 test("the train pushes a character aside; one pinned against rock dies (D6a.16)", () => {

@@ -255,7 +255,8 @@ export class Room {
     const cells = [...game.w.changed].map(i => game.w.cellState(i));
     game.w.changed.clear();
     const next = ( (this.endWall < 0) ? -1 : Math.max(0, this.endWait() - ((Date.now() - this.endWall) / 1000)) );
-    const msg: ServerMsg = { t: "state", time: game.time, startT: game.startT, limit: game.limit, phase: game.phase, train: game.train,
+    const limit = ( Number.isFinite(game.limit) ? game.limit : -1 );
+    const msg: ServerMsg = { t: "state", time: game.time, startT: game.startT, limit, phase: game.phase, train: game.train,
                              pad: game.pad, seg: game.w.seg, offers: game.offers, picked: game.picked, taken: game.taken, bombs: game.bombs, players: this.view(), cells,
                              events: game.events, next, ...this.extra() };
     game.events = [];
@@ -347,6 +348,10 @@ export class Room {
     if ( !SHARED_SECTIONS.includes(section) || !sec || !(key in sec) ) { return false; }
     if ( (typeof sec[key] !== typeof value) || ( (typeof value === "number") && !Number.isFinite(value) ) ) { return false; }
     sec[key] = value;
+    if ( ( (section === "rules") && ( (key === "timerSlack") || (key === "C") ) ) ||
+         ( (section === "train") && ( (key === "speed") || (key === "startDelay") ) ) ) {
+      this.game.limit = this.game.levelLimit();
+    }
     this.log("setting", section + "." + key, "=", value);
     const text = JSON.stringify({ t: "config", section, key, value });
     for (const o of this.clients.values()) { sendText(o, text); }

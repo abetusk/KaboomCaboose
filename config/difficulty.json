@@ -12,9 +12,6 @@
         "blackrockDensity": 6.0,
         "pondDensity": 6,
         "levels": 2
-      },
-      "rules": {
-        "timerSlack": 2.0
       }
     },
     "moderate": {},
@@ -25,9 +22,6 @@
         "blackrockDensity": 14.0,
         "pondDensity": 14,
         "levels": 4
-      },
-      "rules": {
-        "timerSlack": 1.25
       }
     },
     "test": {}

@@ -15,7 +15,9 @@ import { DEFAULTS } from "../src/gen/generate.ts";
 // reach the generator.
 //
 test("config values are positive and shared with the generator", () => {
-  for (const [k, v] of Object.entries(CONFIG.rules)) { assert.ok((v > 0), "rules." + k); }
+  for (const [k, v] of Object.entries(CONFIG.rules)) {
+    assert.ok(( (k === "timerSlack") ? (v >= 0) : (v > 0) ), "rules." + k);
+  }
   for (const [k, v] of Object.entries(CONFIG.train))   { assert.ok((v > 0), "train." + k); }
   for (const [k, v] of Object.entries(CONFIG.avatar))  { assert.ok((v > 0), "avatar." + k); }
   for (const [k, v] of Object.entries(CONFIG.station)) { assert.ok((v > 0), "station." + k); }

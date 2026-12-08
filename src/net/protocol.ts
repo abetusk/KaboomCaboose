@@ -89,6 +89,9 @@ export interface State {
   t       : "state";
   time    : number;
   startT  : number;
+
+  // Level timer limit in seconds, or -1 when disabled.
+  //
   limit   : number;
   pad     : Pad;
   phase   : Phase;

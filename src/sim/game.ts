@@ -318,11 +318,12 @@ export class Game {
   // Level timer (D6a.3), counted from the start of the countdown: the
   // start wait plus the time to cover the most track the resources can
   // make, times the slack. Resources are counted between the level's two
-  // stations.
+  // stations. A non-positive timerSlack or train speed disables it.
   //
   levelLimit(): number {
-    const w = this.w, s = this.s,
-          { T, R } = w.resourceCounts(w.start[0][0], w.end[w.end.length - 1][0]),
+    const w = this.w, s = this.s;
+    if ( (s.rules.timerSlack <= 0) || (s.train.speed <= 0) ) { return Infinity; }
+    const { T, R } = w.resourceCounts(w.start[0][0], w.end[w.end.length - 1][0]),
           most     = Math.max(T, R) * s.rules.C;
     return ( s.train.startDelay + ((most / s.train.speed) * s.rules.timerSlack) );
   }
@@ -1546,7 +1547,7 @@ export class Game {
     this.fuses();
     this.shapeTrain();
     this.collide();
-    if ( (this.phase === "running") && ((this.time - this.startT) > this.limit) ) {
+    if ( (this.phase === "running") && Number.isFinite(this.limit) && ((this.time - this.startT) > this.limit) ) {
       this.phase = "timeout";
       this.events.push("timeout");
     }

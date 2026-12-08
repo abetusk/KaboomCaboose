@@ -1997,7 +1997,8 @@ function frame(_time: number, xf?: XRFrame): void {
   //
   const seenMe = last.players.find(p => (p.id === myId)), me = ( seenMe ? own(seenMe) : undefined ),
         t      = ( pred?.me ? pred.sim.train : last.train );
-  const left = ( (last.startT >= 0) ? Math.max(0, last.limit - (last.time - last.startT)) : last.limit );
+  const left = ( (last.limit < 0) ? Infinity :
+                 ( (last.startT >= 0) ? Math.max(0, last.limit - (last.time - last.startT)) : last.limit ) );
   hud.textContent =
     ( roomInfo ? (roomInfo.name + " (" + roomInfo.code + ")   level " + roomInfo.level + " of " + roomInfo.levels + "   " +
                   roomInfo.width + " x " + roomInfo.length + ", " + roomInfo.difficulty + "\n") : "" ) +

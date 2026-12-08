@@ -319,8 +319,16 @@ test("server keeps rooms apart", async () => {
 //
 test("rooms take options", async () => {
   const r = new Room("TEST", { name: "t", open: false, levels: 2, difficulty: "easy", width: 12, length: 60 }, 5);
-  assert.equal((r.cfg.rules as { timerSlack: number }).timerSlack, 2);
-  assert.notEqual((CONFIG.rules as { timerSlack: number }).timerSlack, 2, "file settings untouched");
+  assert.equal((r.cfg.levelgen as { forestDensity: number }).forestDensity, 70);
+  assert.notEqual((CONFIG.levelgen as { forestDensity: number }).forestDensity, 70, "file settings untouched");
+  assert.equal(r.game.limit, Infinity, "level timer off by default");
+  assert.equal(r.set("rules", "timerSlack", 1.5), true);
+  assert.ok(Number.isFinite(r.game.limit), "enabling timerSlack sets a finite limit");
+  const prevLimit = r.game.limit;
+  assert.equal(r.set("train", "speed", (r.cfg.train as { speed: number }).speed / 2), true);
+  assert.ok(r.game.limit > prevLimit, "lowering train.speed raises limit");
+  assert.equal(r.set("rules", "timerSlack", 0), true);
+  assert.equal(r.game.limit, Infinity, "timerSlack 0 disables limit again");
   assert.equal(r.game.w.h, 12);
   assert.equal(r.game.w.segments, 2);
   assert.deepEqual([r.info().level, r.info().levels, r.info().width, r.info().length], [1, 2, 12, 60]);

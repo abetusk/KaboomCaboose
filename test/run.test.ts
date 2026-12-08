@@ -95,7 +95,10 @@ test("a run plays level after level in one world, the train going on from where 
   assert.equal(g.line[Math.floor(g.train.p)], at, "the train has not moved");
   assert.equal(g.train.wood, 3);
   assert.ok(Math.hypot(g.pad.x - 15, g.pad.y - 2.5) < 4, "start pad beside the middle station");
-  assert.equal(g.levelLimit(), g.s.train.startDelay + ((4 / g.s.train.speed) * g.s.rules.timerSlack), "timer counts this level's trees only");
+  assert.equal(g.levelLimit(), Infinity, "timer disabled by default (timerSlack = 0)");
+  g.s.rules.timerSlack = 1.5;
+  assert.equal(g.levelLimit(), g.s.train.startDelay + ((4 / g.s.train.speed) * 1.5), "timer counts this level's trees only");
+  g.s.rules.timerSlack = 0;
   g.limit = Infinity;
   g.begin();
   for (let x = 18; x < 24; x++) { w.layTrack(w.idx(x, 2), g.lineEnd()); g.line = w.line(); }
@@ -163,7 +166,7 @@ test("a room moves on after arriving and ends the run after a crash or the last 
   r.tick();
   assert.deepEqual([r.game.w.seg, r.game.phase, r.info().level], [1, "waiting", 2]);
   const st = a.got.filter(m => (m.t === "state")).at(-1)!;
-  assert.ok( (st.t === "state") && (st.seg === 1) );
+  assert.ok( (st.t === "state") && (st.seg === 1) && (st.limit === -1) );
 
   r.game.phase = "arrived";
   r.tick();
