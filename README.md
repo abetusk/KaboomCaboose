@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 
-# voxel-rail
+# Kaboom Caboose
+
+![Kaboom Caboose screenshot](img/kaboomcaboose_screen.png)
 
 Co-op train game: gather wood and ore, craft track, lay it ahead of a
 train that will not stop. Design decisions are in `docs/DESIGN.md`.
