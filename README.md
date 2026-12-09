@@ -7,6 +7,9 @@
 Co-op train game: gather wood and ore, craft track, lay it ahead of a
 train that will not stop. Design decisions are in `docs/DESIGN.md`.
 
+Augmented Realisty (AR) ready, through webXR, and multiplayer,
+so you can play in your friends in VR.
+
 ## Setup
 
 Needs Node 24 or later (runs TypeScript directly).
